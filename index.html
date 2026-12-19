@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1f6feb">
+<title>A2 Inburgering Trainer</title>
+<style>
+:root{--bg:#fff4ea;--card:#ffffff;--tx:#3a2a1f;--mu:#8a7564;--bd:#ffd9b8;--ac:#ff8a3d;--ac2:#ffb877;--blue:#8fb3e8;--pink:#f7a1b5;--mint:#a8e0c6;--butter:#ffe59a;--lav:#cdb8f0;--ok:#2f9e5a;--okb:#dff7e7;--no:#d9485f;--nob:#ffe3e8;--empty:#f3e6da;--hl:#ffe59a;--sh:0 4px 0 rgba(255,138,61,.18)}
+@media(prefers-color-scheme:dark){:root{--bg:#231a14;--card:#2e231b;--tx:#fbefe4;--mu:#c9b3a0;--bd:#4a3526;--ac:#ff9d57;--okb:#1d3527;--nob:#3d1f26;--empty:#3a2c22;--hl:#6b5520;--sh:0 4px 0 rgba(0,0,0,.3)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 ui-rounded,"SF Pro Rounded","Segoe UI Rounded","Nunito","Segoe UI",system-ui,sans-serif}
+#app{max-width:720px;margin:0 auto;padding:0 14px 60px}
+.px{display:none}
+.hero{margin:0 -14px 16px;padding:0 20px;background:var(--bg);position:relative}
+.flag{height:9px;margin:0 -20px;background:linear-gradient(#ae1c28 0 33.3%,#fff 33.3% 66.6%,#21468b 66.6%)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-top:18px}
+.hero h1{margin:0;font-size:clamp(1.7rem,7vw,2.2rem);color:#e8641c;line-height:1.1}
+.hero .dt{color:var(--mu);font-size:.95rem}
+.pill{background:#ffd9b8;color:#7a3c14;font-weight:800;border-radius:999px;padding:6px 14px;white-space:nowrap;font-size:.9rem}
+.hi{margin-top:14px;font-size:1.25rem;font-weight:800}
+.idiom{margin-top:6px;background:var(--card);border-left:5px solid var(--ac);border-radius:12px;padding:8px 12px}
+.idiom .nl p{font-style:italic;font-size:1.05rem;margin:2px 0}
+.sky{display:block;width:calc(100% + 40px);margin:14px -20px 0;height:56px;fill:#ffb877}.sky .win{fill:var(--bg)}
+.warn{background:var(--butter);color:#5a3a1a;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:.9rem;font-weight:600}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:var(--sh);position:relative}
+#vocab{border-color:var(--ac2);background:linear-gradient(160deg,var(--card) 60%,rgba(255,184,119,.25))}
+#gram{border-color:var(--blue);background:linear-gradient(160deg,var(--card) 60%,rgba(143,179,232,.25))}
+#quiz{border-color:var(--pink)}#progress{border-color:var(--mint)}#sync{border-color:var(--lav)}
+h2{font-size:1.2rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2>span:first-child{display:flex;align-items:center;gap:10px}
+.sub{color:var(--mu);font-size:.85rem;margin-bottom:14px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--butter);color:#6b4a12;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.tag.k{background:var(--mint);color:#1d5a3a}.tag.g{background:var(--blue);color:#1d3a6b}.tag.d{background:var(--ac2);color:#6b2f05}
+.big{font-size:clamp(2rem,9vw,2.8rem);font-weight:800;margin:4px 0;color:var(--ac);line-height:1.15}
+.art{font-size:1.1rem;color:#fff;background:var(--ac);border-radius:10px;padding:2px 10px;vertical-align:middle}
+.mean{font-size:1.15rem;font-weight:600;color:var(--mu)}
+.w{cursor:pointer;border-bottom:2px dotted var(--ac2);border-radius:4px;transition:background .15s}.w:hover,.w.on{background:var(--hl)}
+.nl p{margin:4px 0;font-size:1.1rem}.gl{min-height:1.3em;font-size:.95rem;color:var(--ac);font-weight:700}.full{font-size:.92rem;color:var(--mu);font-style:italic}
+.hidden{display:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sm{background:var(--bg);border:2px solid var(--bd);border-radius:10px;padding:2px 10px;font-size:.8rem;font-weight:700;color:var(--mu);margin-right:4px}
+.sm:active,.opt:active,.btn:active{transform:translateY(2px)}
+.sm:focus-visible,.opt:focus-visible,.btn:focus-visible,.w:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.opts.one{grid-template-columns:1fr}
+.opt{background:var(--card);border:2px solid var(--bd);border-bottom-width:5px;border-radius:14px;padding:12px;text-align:left;min-height:52px;font-size:1.05rem;font-weight:600;transition:transform .08s}
+.opt.dh{text-align:center;font-size:1.4rem;font-weight:800}
+.opt.dh:nth-child(1){background:#ffe8d6;border-color:#ffb877}.opt.dh:nth-child(2){background:#e3edfb;border-color:#8fb3e8}
+.opt.ok{border-color:var(--ok)!important;background:var(--okb)!important}.opt.no{border-color:var(--no)!important;background:var(--nob)!important}
+.opt small{display:block;color:var(--mu);font-size:.78rem;font-weight:400}
+.fb{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:.95rem;animation:pop .35s ease}
+.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}.fb b.h{font-size:1.1rem;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+@keyframes pop{0%{transform:scale(.9);opacity:0}70%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.fb{animation:none}}
+.q{border-top:2px dashed var(--bd);padding-top:16px;margin-top:16px}.q:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.qtxt .nl p{font-size:1.25rem;font-weight:700}
+.btn{background:var(--ac);color:#fff;border:0;border-bottom:4px solid #d9641c;border-radius:14px;padding:12px 18px;font-weight:800;font-size:1rem}
+.btn.alt{background:var(--card);color:var(--ac);border:2px solid var(--ac);border-bottom-width:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ex{margin:8px 0;padding:8px 12px;border-radius:12px;background:rgba(143,179,232,.15)}
+.rule{font-size:1.02rem;background:var(--bg);border-radius:12px;padding:10px 12px}
+.dots{display:flex;gap:6px}.dot{width:14px;height:14px;border-radius:4px;background:var(--empty)}.dot.ok{background:#7ccf98}.dot.no{background:#f29aa8}
+.hm{display:flex;gap:3px;overflow-x:auto;padding-bottom:4px}.col{display:flex;flex-direction:column;gap:3px}
+.cell{width:15px;height:15px;border-radius:4px;background:var(--empty)}.cell.today{outline:2px solid var(--ac)}
+.legend{display:flex;gap:3px;align-items:center;font-size:.74rem;color:var(--mu);margin-top:6px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;margin:10px 0 14px}.stat{flex:1;text-align:center;border-radius:16px;padding:10px 4px;font-size:.8rem;font-weight:600;color:#5a3a1a}
+.stat b{font-size:1.9rem;display:block;line-height:1.1}.stat:nth-child(1){background:#ffd9b8}.stat:nth-child(2){background:#d6e6fb}.stat:nth-child(3){background:#e7dcfa}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.cat{border-radius:12px;padding:8px 10px;font-size:.78rem;color:#3a2a1f;min-height:56px;font-weight:600}.cat b{display:block;font-size:1.15rem}
+.rv{font-size:.7rem;background:var(--lav);color:#3a2370;border-radius:999px;padding:2px 8px;margin-left:6px;font-weight:700}
+textarea{width:100%;min-height:90px;font:12px monospace;background:var(--bg);color:var(--tx);border:2px solid var(--bd);border-radius:12px}
+.foot{text-align:center}
+</style></head><body><div id="app">
+<header class="hero"><div class="flag"></div><div class="hrow"><div><h1>Inburgering A2</h1><div class="dt" id="date"></div></div><div class="pill" id="pill">🔥 0 dagen</div></div><div class="hi" id="hi"></div><div class="idiom" id="idiom"></div><svg class="sky" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,40 0,40 0,26 13.5,26 13.5,20 19.5,14 25.5,20 25.5,26 39,26 39,40 39,40 39,20 52.5,20 52.5,14 58.5,8 64.5,14 64.5,20 78,20 78,40 78,40 78,30 91.5,30 91.5,24 97.5,18 103.5,24 103.5,30 117,30 117,40 117,40 117,22 130.5,22 130.5,16 136.5,10 142.5,16 142.5,22 156,22 156,40 156,40 156,24 169.5,24 169.5,18 175.5,12 181.5,18 181.5,24 195,24 195,40 195,40 195,18 208.5,18 208.5,12 214.5,6 220.5,12 220.5,18 234,18 234,40 234,40 234,28 247.5,28 247.5,22 253.5,16 259.5,22 259.5,28 273,28 273,40 273,40 273,22 286.5,22 286.5,16 292.5,10 298.5,16 298.5,22 312,22 312,40 312,40 312,26 325.5,26 325.5,20 331.5,14 337.5,20 337.5,26 351,26 351,40 351,40 351,20 364.5,20 364.5,14 370.5,8 376.5,14 376.5,20 390,20 390,40 390,40"/><g class="win"><rect x="16.5" y="30" width="6" height="6"/><rect x="16.5" y="39" width="6" height="6"/><rect x="55.5" y="24" width="6" height="6"/><rect x="55.5" y="33" width="6" height="6"/><rect x="94.5" y="34" width="6" height="6"/><rect x="94.5" y="43" width="6" height="6"/><rect x="133.5" y="26" width="6" height="6"/><rect x="133.5" y="35" width="6" height="6"/><rect x="172.5" y="28" width="6" height="6"/><rect x="172.5" y="37" width="6" height="6"/><rect x="211.5" y="22" width="6" height="6"/><rect x="211.5" y="31" width="6" height="6"/><rect x="250.5" y="32" width="6" height="6"/><rect x="250.5" y="41" width="6" height="6"/><rect x="289.5" y="26" width="6" height="6"/><rect x="289.5" y="35" width="6" height="6"/><rect x="328.5" y="30" width="6" height="6"/><rect x="328.5" y="39" width="6" height="6"/><rect x="367.5" y="24" width="6" height="6"/><rect x="367.5" y="33" width="6" height="6"/></g></svg></header><div id="warn"></div>
+<div class="card" id="vocab"></div>
+<div class="card" id="gram"></div>
+<div class="card" id="quiz"></div>
+<div class="card" id="progress"></div>
+<div class="card" id="sync"></div>
+<div class="sub foot">Tap any underlined Dutch word for its English meaning · <b>EN</b> = full sentence · 🔊 = pronunciation. Questions marked "DUO-style" follow the exam format but are not official DUO items.</div>
+</div>
+<script>
+/* ========== DATA ========== */
+const VOCAB=[
+["afspraak","de","appointment","Ik heb morgen een afspraak bij de huisarts.","I have an appointment with the GP tomorrow."],
+["huisarts","de","GP / family doctor","De huisarts schrijft een recept voor medicijnen.","The GP writes a prescription for medicine."],
+["gemeente","de","municipality","Je moet je nieuwe adres doorgeven aan de gemeente.","You must report your new address to the municipality."],
+["huur","de","rent","De huur is elke maand 900 euro.","The rent is 900 euros every month."],
+["boodschappen","de (mv)","groceries","Ik doe op zaterdag de boodschappen.","I do the groceries on Saturday."],
+["rekening","de","bill / account","Ik moet de rekening nog betalen.","I still have to pay the bill."],
+["verzekering","de","insurance","Een zorgverzekering is verplicht in Nederland.","Health insurance is mandatory in the Netherlands."],
+["buurman","de","neighbour (m)","Mijn buurman helpt mij met de verhuizing.","My neighbour helps me with the move."],
+["werken","—","to work","Ik werk vier dagen per week.","I work four days a week."],
+["wonen","—","to live (reside)","Wij wonen in een flat in Rotterdam.","We live in a flat in Rotterdam."],
+["betalen","—","to pay","Kan ik met de pinpas betalen?","Can I pay with my debit card?"],
+["bellen","—","to call (phone)","Ik bel je vanavond.","I'll call you tonight."],
+["wachten","—","to wait","Wij wachten op de bus.","We are waiting for the bus."],
+["vragen","—","to ask","Mag ik iets vragen?","May I ask something?"],
+["begrijpen","—","to understand","Ik begrijp het niet. Kunt u het herhalen?","I don't understand. Can you repeat it?"],
+["verhuizen","—","to move house","Wij verhuizen volgende maand naar Utrecht.","We are moving to Utrecht next month."],
+["beginnen","—","to begin","De les begint om negen uur.","The class begins at nine o'clock."],
+["ziek","—","sick / ill","Ik ben ziek, ik kan niet werken.","I am sick, I cannot work."],
+["druk","—","busy","Het is erg druk in de trein.","It is very busy on the train."],
+["duur","—","expensive","Dat huis is te duur voor ons.","That house is too expensive for us."],
+["goedkoop","—","cheap","De markt is goedkoper dan de supermarkt.","The market is cheaper than the supermarket."],
+["kaartje","het","ticket","Ik koop een kaartje voor de trein.","I buy a ticket for the train."],
+["ziekenhuis","het","hospital","Mijn moeder ligt in het ziekenhuis.","My mother is in hospital."],
+["gesprek","het","conversation / interview","Morgen heb ik een gesprek over een nieuwe baan.","Tomorrow I have an interview for a new job."],
+["baan","de","job","Ik zoek een baan als kok.","I'm looking for a job as a cook."],
+["salaris","het","salary","Het salaris komt aan het eind van de maand.","The salary comes at the end of the month."],
+["vakantie","de","holiday","In de zomer gaan wij op vakantie.","In summer we go on holiday."],
+["verjaardag","de","birthday","Gefeliciteerd met je verjaardag!","Happy birthday!"],
+["ontbijt","het","breakfast","Ik eet brood bij het ontbijt.","I eat bread at breakfast."],
+["weer","het","weather","Het weer is vandaag slecht.","The weather is bad today."],
+["formulier","het","form","U moet dit formulier invullen.","You must fill in this form."],
+["invullen","—","to fill in","Kunt u uw naam hier invullen?","Can you fill in your name here?"],
+["ophalen","—","to pick up","Ik haal mijn kind om drie uur op.","I pick up my child at three o'clock."],
+["opbellen","—","to phone","Ik bel de dokter morgen op.","I'll phone the doctor tomorrow."],
+["klaar","—","ready / finished","Het eten is klaar.","The food is ready."],
+["misschien","—","maybe","Misschien kom ik later.","Maybe I'll come later."],
+["altijd","—","always","Ik fiets altijd naar mijn werk.","I always cycle to work."],
+["nooit","—","never","Hij is nooit te laat.","He is never late."],
+["vaak","—","often","Wij eten vaak samen.","We often eat together."],
+["genoeg","—","enough","Heb je genoeg geld?","Do you have enough money?"],
+["buurt","de","neighbourhood","Er is een goede school in de buurt.","There is a good school in the neighbourhood."],
+["post","de","mail / post","Er is post voor je.","There is mail for you."],
+["ingang","de","entrance","De ingang is aan de achterkant.","The entrance is at the back."],
+["uitgang","de","exit","Waar is de uitgang?","Where is the exit?"],
+["korting","de","discount","Vandaag is er 20 procent korting.","Today there is a 20 percent discount."]
+];
+const GRAM=[
+{t:"Verb in 2nd position (V2)",r:"In a main clause the conjugated verb is ALWAYS the 2nd element. If you start with time/place, the subject moves behind the verb (inversion).",x:[["Ik ga morgen naar Utrecht.","I'm going to Utrecht tomorrow."],["Morgen ga ik naar Utrecht.","Tomorrow I'm going to Utrecht."],["In de winkel koop ik brood.","In the shop I buy bread."]]},
+{t:"Present tense",r:"Stem = infinitive minus -en (werken → werk). ik = stem; jij/u/hij/zij = stem + t; wij/jullie/zij = infinitive. When 'jij' comes AFTER the verb, drop the -t.",x:[["Ik werk, jij werkt, hij werkt, wij werken.","I work, you work, he works, we work."],["Werk jij morgen?","Do you work tomorrow?"],["Ik woon, jij woont, wij wonen.","I live, you live, we live."]]},
+{t:"De or het?",r:"About 2/3 of nouns are 'de'. ALWAYS 'het': diminutives (-je), infinitives used as nouns (het eten), languages (het Nederlands), most words with ge-/be-/ver- (het gesprek). ALWAYS 'de': all plurals, people (except het kind, het meisje), -ing, -heid, -teit, -ie, -schap. Compounds take the article of the LAST word.",x:[["het huisje, het meisje, het kopje","the little house, the girl, the cup"],["de woning, de gezondheid, de universiteit","the home, health, the university"],["het ziekenhuis (het huis)","the hospital"]]},
+{t:"Adjective + e",r:"Before a noun, add -e. ONE exception: 'het'-word, singular, with een / geen / no article → no -e.",x:[["de grote man / een grote man","the/a big man"],["het grote huis / een groot huis","the/a big house"],["Het huis is groot.","The house is big. (after the noun: no -e)"]]},
+{t:"Perfect tense (voltooid)",r:"hebben/zijn + past participle at the END. Participle: ge + stem + t/d. Use -t if stem ends in a 't kofschip' consonant (t,k,f,s,ch,p), else -d. Verbs with be-/ge-/ver-/her-/ont- get no extra ge-. 'zijn' for movement to a place and change of state (gaan, komen, worden).",x:[["Ik heb gisteren gewerkt.","I worked yesterday."],["Wij hebben de rekening betaald.","We paid the bill."],["Zij is naar huis gegaan.","She went home."]]},
+{t:"Separable verbs",r:"Prefix (op-, mee-, uit-, aan-, af-...) splits off and goes to the END of the main clause. In the perfect: op-ge-beld.",x:[["opbellen → Ik bel je morgen op.","I'll call you tomorrow."],["meenemen → Neem je paspoort mee.","Bring your passport."],["Ik heb haar opgebeld.","I called her."]]},
+{t:"niet or geen?",r:"'geen' replaces 'een' or no article before a noun. Everything else: 'niet' (verbs, adjectives, 'de/het'-nouns, names).",x:[["Ik heb geen auto.","I don't have a car."],["Ik heb de auto niet.","I don't have the car."],["Ik ben niet ziek.","I'm not sick."]]},
+{t:"Modal verbs (kunnen, moeten, willen, mogen)",r:"Modal verb in 2nd position, the main verb (infinitive) goes to the END.",x:[["Ik moet morgen werken.","I have to work tomorrow."],["Kun jij mij helpen?","Can you help me?"],["Je mag hier niet roken.","You may not smoke here."]]},
+{t:"Subordinate clause: verb at the end",r:"After omdat, dat, als, wanneer, of, terwijl, toen: ALL verbs go to the end. After 'want', 'maar', 'en', 'of'(=or): normal order. If the sentence STARTS with a subclause, the main clause starts with the verb.",x:[["Ik blijf thuis, omdat ik ziek ben.","I stay home because I'm sick."],["Ik blijf thuis, want ik ben ziek.","I stay home, because I'm sick."],["Als het regent, neem ik de bus.","If it rains, I take the bus."]]},
+{t:"Questions",r:"Yes/no question: verb first. With question word: question word + verb + subject.",x:[["Woon je in Amsterdam?","Do you live in Amsterdam?"],["Waar woon je?","Where do you live?"],["Hoe laat begint de les?","What time does the class start?"]]},
+{t:"Plurals",r:"Most nouns: + en (boek → boeken). Ending in -el, -em, -en, -er, -je and many loanwords: + s (tafel → tafels, meisje → meisjes). Long vowel keeps sound: straat → straten. Short vowel doubles consonant: bus → bussen.",x:[["een boek, twee boeken","a book, two books"],["een tafel, drie tafels","a table, three tables"],["een straat, twee straten","a street, two streets"]]},
+{t:"Simple past (imperfectum)",r:"Weak verbs: stem + te(n) or de(n) ('t kofschip again). Learn key strong verbs by heart: was/waren, had, ging, kwam, zag, deed.",x:[["Ik werkte gisteren lang.","I worked long yesterday."],["Vorig jaar woonden wij in Delft.","Last year we lived in Delft."],["Ik was ziek en ging naar de dokter.","I was sick and went to the doctor."]]},
+{t:"Object pronouns",r:"Subject → object: ik → mij/me, jij → jou/je, hij → hem, zij → haar, wij → ons, jullie → jullie, zij → hen/hun/ze.",x:[["Kun je mij helpen?","Can you help me?"],["Ik zie hem morgen.","I'll see him tomorrow."],["Wij bellen haar.","We call her."]]},
+{t:"Comparisons",r:"+ er (+ dan) for 'more', het + st for 'most'. Irregular: goed → beter → best, veel → meer → meest.",x:[["Amsterdam is groter dan Utrecht.","Amsterdam is bigger than Utrecht."],["Dit is het goedkoopst.","This is the cheapest."],["Zij spreekt beter Nederlands dan ik.","She speaks better Dutch than me."]]},
+{t:"'Er' for existence",r:"Use 'er is / er zijn' to say something exists or is somewhere (like 'there is/are').",x:[["Er is een probleem.","There is a problem."],["Er staan veel fietsen bij het station.","There are many bikes at the station."],["Is er een apotheek in de buurt?","Is there a pharmacy nearby?"]]}
+];
+const DEHET=[
+["huis","het","house","Base noun; 'huis' is a het-word. Every compound ending in -huis is also het (het ziekenhuis)."],
+["kind","het","child","Exception to the 'people = de' rule: het kind."],
+["meisje","het","girl","Ends in -je (diminutive) → always het, even for a person."],
+["boek","het","book","Memorise: het boek."],["werk","het","work","Memorise: het werk."],["geld","het","money","Memorise: het geld."],
+["water","het","water","Memorise: het water."],["brood","het","bread","Memorise: het brood."],["jaar","het","year","Time words: de dag, de week, de maand, BUT het jaar and het uur."],
+["uur","het","hour","Time words: de dag, de week, de maand, BUT het uur and het jaar."],["land","het","country","Memorise: het land."],["raam","het","window","Memorise: het raam (but de deur)."],
+["eten","het","food","Infinitive used as a noun → het (het eten, het leven)."],["Nederlands","het","Dutch (language)","Languages are always het."],
+["gesprek","het","conversation","Starts with ge- → usually het."],["gebouw","het","building","Starts with ge- → usually het."],["gezin","het","family (household)","Starts with ge- → usually het."],
+["probleem","het","problem","Memorise: het probleem."],["adres","het","address","Memorise: het adres."],["paspoort","het","passport","Memorise: het paspoort."],
+["kantoor","het","office","Memorise: het kantoor."],["station","het","station","Memorise: het station (many -ion loanwords are het; but -tie words are de)."],
+["restaurant","het","restaurant","Memorise: het restaurant."],["telefoonnummer","het","phone number","Compound → last part decides: het nummer → het telefoonnummer."],
+["ontbijt","het","breakfast","Memorise: het ontbijt (but de lunch)."],["feest","het","party","Memorise: het feest."],["kopje","het","cup","Ends in -je → het."],
+["centrum","het","centre","Words ending in -um are het (het museum, het centrum)."],["bed","het","bed","Memorise: het bed."],["formulier","het","form","Memorise: het formulier."],
+["man","de","man","People are de (except het kind, het meisje)."],["vrouw","de","woman","People are de."],["stad","de","city","Memorise: de stad."],
+["straat","de","street","Memorise: de straat."],["fiets","de","bicycle","Memorise: de fiets."],["auto","de","car","Means of transport are mostly de (de auto, de bus, de trein, de fiets)."],
+["trein","de","train","Means of transport are mostly de."],["school","de","school","Memorise: de school."],["tafel","de","table","Memorise: de tafel."],
+["deur","de","door","Memorise: de deur (but het raam)."],["winkel","de","shop","Memorise: de winkel."],["huisarts","de","GP","Person → de. Compound: last part 'arts' is de."],
+["gemeente","de","municipality","Memorise: de gemeente."],["woning","de","home","Ends in -ing → always de."],["rekening","de","bill","Ends in -ing → always de."],
+["gezondheid","de","health","Ends in -heid → always de."],["vrijheid","de","freedom","Ends in -heid → always de."],["universiteit","de","university","Ends in -teit → always de."],
+["informatie","de","information","Ends in -ie / -tie → de."],["politie","de","police","Ends in -ie / -tie → de."],["vriendschap","de","friendship","Ends in -schap → de (exception het landschap is rare)."],
+["week","de","week","Time words de: de dag, de week, de maand (exceptions: het jaar, het uur)."],["maand","de","month","Time words de (exceptions: het jaar, het uur)."],
+["koffie","de","coffee","Memorise: de koffie, de thee, de melk."],["melk","de","milk","Memorise: de melk."],["kamer","de","room","Memorise: de kamer."],
+["keuken","de","kitchen","Memorise: de keuken."],["tuin","de","garden","Memorise: de tuin."],["afspraak","de","appointment","Memorise: de afspraak."],
+["vakantie","de","holiday","Ends in -ie → de."],["taal","de","language (the word)","The word 'taal' is de, though language NAMES are het."],["boodschappen","de","groceries","All plurals are de."],
+["kinderen","de","children","All plurals are de — even if the singular is het (het kind → de kinderen)."],["wet","de","law","Memorise: de wet."],["baan","de","job","Memorise: de baan (but het werk)."]
+];
+const GQ=[
+["Morgen ___ ik naar de dokter.","Tomorrow I'm going to the doctor.",["ga","gaan","gaat","gegaan"],"Verb in 2nd position; sentence starts with 'Morgen', so ik + verb inverts. With 'ik' you use the stem: ga."],
+["___ jij in Rotterdam?","Do you live in Rotterdam?",["Woon","Woont","Wonen","Gewoond"],"When 'jij' comes AFTER the verb, the -t drops: Woon jij…?"],
+["Ik heb gisteren lang ___.","I worked long yesterday.",["gewerkt","gewerkd","werken","werkte"],"Perfect tense: heb + participle. Stem 'werk' ends in k ('t kofschip) → ge-werk-t."],
+["Wij ___ vorig jaar naar Amsterdam verhuisd.","We moved to Amsterdam last year.",["zijn","hebben","worden","waren"],"Change of place/state (verhuizen, gaan, komen) uses 'zijn' in the perfect."],
+["Ik heb ___ auto.","I don't have a car.",["geen","niet","nee","niets"],"'geen' replaces 'een' before a noun: een auto → geen auto."],
+["Ik ben ___ ziek.","I'm not sick.",["niet","geen","nee","nooit niet"],"Negating an adjective uses 'niet'; 'geen' is only for nouns without de/het."],
+["Ik blijf thuis, omdat ___.","I stay home because I'm sick.",["ik ziek ben","ik ben ziek","ben ik ziek","ziek ik ben"],"After 'omdat' the verb goes to the END: omdat ik ziek ben."],
+["Hij komt niet, ___ hij is ziek.","He's not coming because he is sick.",["want","omdat","dat","als"],"The clause has normal order (hij is ziek), so you need 'want'. 'omdat' would need 'hij ziek is'."],
+["Hij ___ zijn moeder morgen op.","He will phone his mother tomorrow.",["belt","bel","bellen","opbelt"],"Separable verb opbellen: 'belt' in 2nd position (hij → stem + t), 'op' to the end."],
+["Ik wil morgen naar de markt ___.","I want to go to the market tomorrow.",["gaan","ga","gaat","gegaan"],"Modal verb (wil) in 2nd position, main verb as infinitive at the end."],
+["Dat is een ___ huis.","That is a big house.",["groot","grote","groter","grootst"],"'huis' is het-word + 'een' → adjective gets NO -e."],
+["Het ___ huis staat in Delft.","The big house is in Delft.",["grote","groot","groter","grootte"],"With 'het/de' in front, the adjective gets -e: het grote huis."],
+["Kun jij ___ helpen?","Can you help me?",["mij","ik","mijn","mijzelf"],"Object of the verb → object pronoun 'mij' (or 'me'). 'mijn' = my."],
+["Ik zie Anna morgen. Ik zie ___ morgen.","I see Anna tomorrow. I see her tomorrow.",["haar","hem","zij","hun"],"Anna is the object → 'haar'. 'zij' is only a subject."],
+["Amsterdam is ___ dan Utrecht.","Amsterdam is bigger than Utrecht.",["groter","grootste","meer groot","grotere"],"Comparison: adjective + er + dan."],
+["Gisteren ___ ik naar mijn werk.","Yesterday I cycled to work.",["fietste","fiets","fietsen","gefietst"],"Simple past, weak verb: stem 'fiets' ends in s ('t kofschip) → fiets-te."],
+["Vorige week ___ ik ziek.","Last week I was sick.",["was","ben","waren","is"],"Past of 'zijn' with ik = was (wij waren)."],
+["___ staan veel fietsen voor het station.","There are many bikes in front of the station.",["Er","Het","Die","Dat"],"'Er' + verb expresses existence: er staan/er is/er zijn."],
+["Ik heb twee ___. (boek)","I have two books.",["boeken","boeks","boekes","boek"],"Most nouns form plural with -en."],
+["In de kamer staan drie ___. (tafel)","There are three tables in the room.",["tafels","tafelen","tafel","tafeles"],"Nouns ending in -el, -er, -en, -je take -s."],
+["Ik denk ___ hij morgen komt.","I think that he's coming tomorrow.",["dat","of","want","als"],"'denken dat' = to think that; the verb 'komt' is at the end, so it must be a subordinating word."],
+["Mijn zus en ik ___ in Leiden.","My sister and I live in Leiden.",["wonen","woont","woon","gewoond"],"'Mijn zus en ik' = wij → infinitive form: wonen."],
+["Jij ___ goed Nederlands.","You speak good Dutch.",["spreekt","spreek","spreken","gesproken"],"'jij' before the verb → stem + t: spreekt."],
+["Ik ___ gisteren naar de dokter gegaan.","I went to the doctor yesterday.",["ben","heb","was","word"],"'gaan' (movement to a place) takes 'zijn' → ik ben gegaan."],
+["Wij hebben de rekening al ___.","We have already paid the bill.",["betaald","betaalt","gebetaald","betaalden"],"Verbs with be- get no ge-. Stem 'betaal' ends in l → -d: betaald."],
+["Hij ___ morgen niet werken.","He can't work tomorrow.",["kan","kunnen","kun","gekund"],"kunnen: ik kan/kun, jij kunt/kan, hij KAN."],
+["Als het mooi weer is, ___ we naar het strand.","If the weather is nice, we go to the beach.",["gaan","we gaan","gaat","ga"],"Sentence starts with a subclause → main clause starts with the verb: …, gaan we."],
+["Dit is ___ fiets.","This is my bike.",["mijn","mij","ik","me"],"Possessive (my) = mijn."],
+["Ik ___ elke dag om zeven uur op.","I get up at seven every day.",["sta","staan","staat","opsta"],"Separable opstaan: 'sta' in 2nd position, 'op' at the end."],
+["Ik heb de dokter ___.","I phoned the doctor.",["opgebeld","geopbeld","opbelt","opgebelt"],"Separable verb perfect: prefix + ge + stem + d/t → op-ge-bel-d."],
+["Waar ___ de bus naar het centrum?","Where does the bus to the centre leave from?",["vertrekt","vertrek","vertrekken","vertrokken"],"Question word + verb + subject. 'de bus' = hij → stem + t."],
+["Het eten is ___. We kunnen beginnen.","The food is ready. We can start.",["klaar","klare","klaarder","geklaard"],"After the verb 'is' the adjective gets no -e."]
+];
+const KT=["Werk en inkomen","Omgangsvormen","Wonen","Gezondheid","Geschiedenis & geografie","Instanties","Staatsinrichting","Onderwijs & opvoeding"];
+const KNM=[
+[6,"Wie is het staatshoofd van Nederland?","Who is the head of state of the Netherlands?",["De koning","De minister-president","De burgemeester","De voorzitter van de Tweede Kamer"],["The king","The prime minister","The mayor","The chair of the House"],"NL is a constitutional monarchy: the king is head of state. The minister-president leads the government."],
+[6,"Hoe vaak zijn er normaal verkiezingen voor de Tweede Kamer?","How often are there normally elections for the House of Representatives?",["Elke vier jaar","Elk jaar","Elke twee jaar","Elke tien jaar"],["Every four years","Every year","Every two years","Every ten years"],"Regular elections every 4 years; earlier if the cabinet falls."],
+[6,"Waar zitten de regering en het parlement?","Where are the government and parliament located?",["In Den Haag","In Amsterdam","In Rotterdam","In Utrecht"],["The Hague","Amsterdam","Rotterdam","Utrecht"],"Amsterdam is the capital, but government and parliament sit in The Hague."],
+[6,"Wat staat in artikel 1 van de Grondwet?","What is in article 1 of the Constitution?",["Iedereen moet gelijk behandeld worden; discriminatie is verboden","Nederlands is de officiële taal","De koning is de baas","Iedereen moet werken"],["Equal treatment; discrimination is forbidden","Dutch is the official language","The king is the boss","Everyone must work"],"Article 1: everyone in NL is treated equally in equal cases; discrimination on any ground is not allowed."],
+[6,"Wie mag stemmen voor de Tweede Kamer?","Who may vote for the House of Representatives?",["Nederlanders van 18 jaar en ouder","Iedereen die in Nederland woont","Iedereen vanaf 16 jaar","Alleen mensen met werk"],["Dutch nationals aged 18+","Everyone living in NL","Everyone from 16","Only people with a job"],"National elections: Dutch nationality and 18+. (Non-Dutch residents can vote in municipal elections after 5 years' legal residence.)"],
+[6,"Mogen twee mannen in Nederland met elkaar trouwen?","May two men marry each other in the Netherlands?",["Ja, dat mag","Nee, dat mag niet","Alleen in Amsterdam","Alleen met toestemming van de familie"],["Yes","No","Only in Amsterdam","Only with family permission"],"Same-sex marriage has been legal in NL since 2001 — the first country in the world."],
+[6,"Wie is de voorzitter van de gemeenteraad?","Who chairs the municipal council?",["De burgemeester","De koning","De wethouder","De commissaris van de Koning"],["The mayor","The king","The alderman","The King's Commissioner"],"The burgemeester chairs the gemeenteraad and leads the college of B&W."],
+[3,"Je bent ziek, maar het is geen spoed. Wie bel je eerst?","You're sick but it's not urgent. Whom do you call first?",["De huisarts","Het ziekenhuis","112","De apotheek"],["The GP","The hospital","112","The pharmacy"],"The huisarts is always the first point of contact; they refer you to a specialist if needed."],
+[3,"Welk nummer bel je bij levensgevaar?","Which number do you call in a life-threatening situation?",["112","0900-8844","911","113"],["112","0900-8844","911","113"],"112 = emergency (police, ambulance, fire). 0900-8844 is the police for non-urgent matters."],
+[3,"Is een basiszorgverzekering verplicht?","Is basic health insurance mandatory?",["Ja, voor iedereen die in Nederland woont of werkt","Nee, het is vrijwillig","Alleen voor kinderen","Alleen voor mensen boven 65"],["Yes, for everyone living or working in NL","No, voluntary","Only children","Only 65+"],"Everyone who lives or works in NL must take out a basic health insurance (children under 18 are insured free via their parents)."],
+[3,"Wat is het eigen risico?","What is the 'eigen risico' (deductible)?",["Het bedrag dat je per jaar eerst zelf betaalt voor zorg","De maandelijkse premie","Een boete van de huisarts","Geld dat je terugkrijgt"],["The amount you first pay yourself per year for care","Monthly premium","A fine from the GP","Money you get back"],"The eigen risico is the annual amount you pay yourself before the insurer pays. GP visits are excluded from it."],
+[3,"Waar haal je medicijnen met een recept van de dokter?","Where do you get prescription medicine?",["Bij de apotheek","Bij de supermarkt","Bij de gemeente","Bij de drogist"],["Pharmacy","Supermarket","Municipality","Drugstore"],"Prescription medicine → apotheek. A drogist only sells non-prescription items."],
+[3,"Waar gaan ouders met een baby naartoe voor controles en vaccinaties?","Where do parents take a baby for check-ups and vaccinations?",["Het consultatiebureau","De tandarts","De school","Het UWV"],["Child health clinic","Dentist","School","UWV"],"The consultatiebureau (child health clinic) monitors growth and gives vaccinations for free."],
+[7,"Vanaf welke leeftijd moet een kind naar school (leerplicht)?","From what age must a child attend school?",["5 jaar","4 jaar","6 jaar","3 jaar"],["5","4","6","3"],"Leerplicht starts at 5. Most children start at 4, but that is not yet compulsory."],
+[7,"Wat is een tienminutengesprek?","What is a 'tienminutengesprek'?",["Een kort gesprek tussen ouders en leraar over het kind","Een sollicitatiegesprek","Een gesprek bij de huisarts","Een les van tien minuten"],["Short parent-teacher meeting about the child","Job interview","GP appointment","10-minute lesson"],"Schools invite parents to short meetings about the child's progress. Parents are expected to attend."],
+[7,"Hoe heet de laatste groep van de basisschool?","What is the last year of primary school called?",["Groep 8","Groep 6","Klas 1","Groep 12"],["Year 8","Year 6","Class 1","Year 12"],"Basisschool runs from groep 1 to groep 8; then children go to secondary school (vmbo, havo, vwo)."],
+[2,"Je gaat verhuizen. Waar geef je je nieuwe adres door?","You're moving. Where do you report your new address?",["Bij de gemeente","Bij de politie","Bij de huisbaas","Bij het UWV"],["Municipality","Police","Landlord","UWV"],"Report your move to the (new) gemeente — from 4 weeks before until 5 days after the move."],
+[2,"Waar vraag je huurtoeslag aan?","Where do you apply for rent allowance?",["Bij Dienst Toeslagen (Belastingdienst)","Bij de gemeente","Bij de bank","Bij de verhuurder"],["Benefits Agency (Tax Administration)","Municipality","Bank","Landlord"],"Toeslagen (huur-, zorg-, kinderopvangtoeslag) are paid by Dienst Toeslagen, part of the Belastingdienst."],
+[2,"Je geeft zaterdagavond een feest. Wat is in Nederland gebruikelijk?","You're throwing a party on Saturday night. What is customary in NL?",["Je vertelt het vooraf aan de buren","Je zegt niets","Je belt de politie","Je nodigt de gemeente uit"],["Tell the neighbours in advance","Say nothing","Call the police","Invite the municipality"],"It's polite to warn neighbours beforehand about possible noise."],
+[2,"Wat doe je met oud papier?","What do you do with old paper?",["In de papiercontainer gooien","Bij het restafval doen","Op straat zetten","Verbranden in de tuin"],["Put in the paper bin","Put with general waste","Leave on the street","Burn in garden"],"Dutch municipalities expect waste separation (paper, glass, plastic, GFT)."],
+[0,"Je bent je baan kwijt. Waar vraag je een WW-uitkering aan?","You lost your job. Where do you apply for unemployment benefit?",["Bij het UWV","Bij de Belastingdienst","Bij de IND","Bij de SVB"],["UWV","Tax office","IND","SVB"],"UWV handles WW (unemployment) benefits. SVB pays AOW (state pension) and child benefit."],
+[0,"Je bent ziek en kunt niet werken. Wat doe je?","You're sick and can't work. What do you do?",["Je meldt je zo snel mogelijk ziek bij je werkgever","Je blijft thuis en zegt niets","Je stuurt een brief naar de gemeente","Je gaat toch werken"],["Report sick to employer ASAP","Stay home, say nothing","Write to municipality","Go to work anyway"],"Report sick to your employer as early as possible, usually by phone, following company rules."],
+[0,"Wat is vakantiegeld?","What is holiday pay?",["Extra geld van je werkgever, meestal in mei of juni","Geld van de gemeente voor een reis","Korting op vliegtickets","Een uitkering in de zomer"],["Extra pay from employer, usually May/June","Municipal travel money","Flight discount","Summer benefit"],"Employees receive at least 8% of gross annual salary as vakantiegeld, usually paid in May or June."],
+[0,"Wie bepaalt het minimumloon?","Who sets the minimum wage?",["De overheid","De werkgever","De vakbond","De werknemer"],["The government","Employer","Union","Employee"],"The wettelijk minimumloon is set by law by the government; employers may not pay less."],
+[1,"Je hebt om 10.00 uur een afspraak. Hoe laat kom je?","Your appointment is at 10:00. When do you arrive?",["Op tijd of een paar minuten eerder","Om 10.30 uur","Wanneer het jou uitkomt","Een uur eerder zonder te bellen"],["On time or a few minutes early","10:30","Whenever convenient","An hour early"],"Punctuality matters in NL. If you'll be late, call ahead."],
+[1,"Op een verjaardag in Nederland feliciteer je vaak…","At a Dutch birthday party you often congratulate…",["ook de familie van de jarige","alleen de jarige","niemand","alleen de kinderen"],["also the birthday person's family","only the birthday person","nobody","only the children"],"Typical Dutch custom: 'Gefeliciteerd met je moeder/man!' to relatives and guests too."],
+[1,"Een collega vraagt je mening over een plan. Wat is gebruikelijk?","A colleague asks your opinion on a plan. What is usual?",["Je zegt eerlijk en beleefd wat je denkt","Je zegt altijd ja","Je zegt niets","Je vraagt het aan je baas"],["Say honestly and politely what you think","Always say yes","Say nothing","Ask your boss"],"Dutch work culture values directness and giving your own opinion, politely."],
+[4,"Wat herdenken we op 4 mei?","What do we commemorate on 4 May?",["De slachtoffers van oorlogen, vooral de Tweede Wereldoorlog","De verjaardag van de koning","Het einde van de watersnood","De nieuwe Grondwet"],["War victims, esp. WWII","King's birthday","End of the flood","New constitution"],"4 mei = Dodenherdenking (2 minutes of silence at 20:00). 5 mei = Bevrijdingsdag."],
+[4,"Wanneer is Koningsdag?","When is King's Day?",["27 april","5 mei","30 april","25 december"],["27 April","5 May","30 April","25 Dec"],"Koningsdag is on 27 April, King Willem-Alexander's birthday (26 April if the 27th is a Sunday)."],
+[4,"Waarom heeft Nederland de Deltawerken gebouwd?","Why did NL build the Delta Works?",["Om het land te beschermen tegen het water na de watersnood van 1953","Voor de scheepvaart","Om energie te maken","Voor toerisme"],["To protect against water after the 1953 flood","Shipping","Energy","Tourism"],"After the 1953 North Sea flood (1,800+ deaths) the Delta Works were built to protect the southwest."],
+[4,"Hoeveel provincies heeft Nederland?","How many provinces does NL have?",["12","10","8","15"],["12","10","8","15"],"There are 12 provinces, each led by a commissaris van de Koning."],
+[5,"Waarmee log je in op websites van de overheid?","What do you use to log in to government websites?",["DigiD","Je BSN-nummer alleen","Je bankpas","Je paspoort"],["DigiD","BSN only","Bank card","Passport"],"DigiD is your digital ID for Belastingdienst, DUO, gemeente, etc."],
+[5,"Voor welke datum moet je meestal je belastingaangifte doen?","Before which date must you usually file your income tax return?",["1 mei","1 januari","1 september","31 december"],["1 May","1 Jan","1 Sept","31 Dec"],"The annual income tax return is due by 1 May (extension can be requested)."],
+[5,"Welke instantie beslist over verblijfsvergunningen en naturalisatie?","Which agency decides on residence permits and naturalisation?",["De IND","Het UWV","DUO","De Belastingdienst"],["IND","UWV","DUO","Tax office"],"IND = Immigratie- en Naturalisatiedienst. DUO organises the inburgering exams."]
+];
+const GLOSS_RAW="welkom=welcome|goedemorgen=good morning|goedemiddag=good afternoon|goedenavond=good evening|oefening=practice|baart=gives birth to / creates|kunst=art / skill|waagt=dares|wint=wins|langzaam=slowly|zeker=surely|begin=beginning|moeilijk=difficult|één=one|gebouwd=built|wil=will / want|weg=way|doende=by doing|leert=learns|men=one (people)|aanhouder=one who persists|stap=step|leren=to learn|fouten=mistakes|regen=rain|komt=comes|zonneschijn=sunshine|kleintjes=small ones|maken=make|zegt=says|zeggen=to say|beetje=a little bit|zet=put|'m=it / him|ik=I|jij=you|je=you / your|hij=he|zij=she / they|ze=she / they|wij=we|we=we|jullie=you (pl.)|u=you (formal)|het=the / it|de=the|een=a / one|is=is|zijn=to be / are / his|ben=am|bent=are|was=was|waren=were|heb=have|hebt=have|heeft=has|hebben=to have|ga=go|gaat=goes|gaan=to go|gegaan=gone|naar=to|in=in|op=on / up|met=with|van=of / from|voor=for / in front of|bij=at / with|uit=out / from|aan=on / to|om=at / around|en=and|of=or / whether|maar=but|want=because|omdat=because|dat=that|als=if / when|niet=not|geen=no / not a|nee=no|ja=yes|wat=what|wie=who|waar=where|wanneer=when|hoe=how|laat=late|waarom=why|welke=which|welk=which|morgen=tomorrow|gisteren=yesterday|vandaag=today|nu=now|er=there|hier=here|daar=there|veel=a lot / many|ook=also|al=already|nog=still|heel=very|erg=very|moet=must|moeten=must|kan=can|kun=can|kunt=can|kunnen=can|wil=want|willen=to want|mag=may|mogen=may|mij=me|me=me|mijn=my|jou=you|jouw=your|hem=him|haar=her|ons=us|onze=our|hun=their / them|dit=this|die=that / those|deze=this / these|zie=see|ziet=sees|zien=to see|komt=comes|komen=to come|kom=come|doe=do|doen=to do|eet=eat|eten=food / to eat|koop=buy|kopen=to buy|zoek=look for|helpen=to help|helpt=helps|blijf=stay|blijven=to stay|thuis=at home|denk=think|weet=know|spreekt=speaks|spreek=speak|goed=good / well|beter=better|slecht=bad|groot=big|grote=big|groter=bigger|grootste=biggest|klein=small|mooi=nice / beautiful|lang=long|nieuwe=new|nieuw=new|oud=old|oude=old|elke=every|elk=every|dag=day|dagen=days|maand=month|jaar=year|uur=hour / o'clock|twee=two|drie=three|vier=four|zeven=seven|negen=nine|vorige=last / previous|vorig=last|volgende=next|zus=sister|broer=brother|moeder=mother|vader=father|kind=child|kinderen=children|man=man / husband|vrouw=woman / wife|dokter=doctor|werk=work|gewerkt=worked|werkte=worked|fietste=cycled|fiets=bike / cycle|fietsen=bikes / to cycle|bus=bus|trein=train|station=station|strand=beach|winkel=shop|markt=market|centrum=centre|regenen=to rain|regent=rains|weer=weather / again|verhuisd=moved|betaald=paid|opgebeld=phoned|belt=calls|bel=call|sta=stand|staan=stand|staat=stands|vertrekt=leaves|klaar=ready|beginnen=to begin|begint=begins|ziek=sick|auto=car|huis=house|boek=book|boeken=books|tafel=table|tafels=tables|kamer=room|anna=Anna (name)|amsterdam=Amsterdam|rotterdam=Rotterdam|utrecht=Utrecht|delft=Delft|leiden=Leiden|nederland=the Netherlands|nederlands=Dutch|nederlanders=Dutch people|dan=than / then|tijd=time|eerst=first|eerder=earlier|meestal=usually|mensen=people|iedereen=everyone|niemand=nobody|alleen=only / alone|gemeente=municipality|koning=king|regering=government|parlement=parliament|tweede=second|kamer=room / chamber|verkiezingen=elections|stemmen=to vote|trouwen=to marry|elkaar=each other|grondwet=constitution|artikel=article|gelijk=equal|discriminatie=discrimination|verboden=forbidden|voorzitter=chair|burgemeester=mayor|bel=call|bellen=to call|spoed=urgency|nummer=number|levensgevaar=danger to life|verplicht=mandatory|woont=lives|wonen=to live|werkt=works|werken=to work|zorg=care|betaalt=pays|betalen=to pay|zelf=self|eigen=own|risico=risk|medicijnen=medicine|recept=prescription|apotheek=pharmacy|ouders=parents|baby=baby|controles=check-ups|vaccinaties=vaccinations|naartoe=to (there)|leeftijd=age|school=school|basisschool=primary school|groep=group / year|laatste=last|heet=is called|gesprek=conversation|verhuizen=to move house|adres=address|geef=give|door=through / on|vraag=ask|aan=on|feest=party|zaterdagavond=Saturday night|gebruikelijk=customary|papier=paper|baan=job|kwijt=lost|uitkering=benefit|meld=report|kunt=can|vakantiegeld=holiday pay|bepaalt=determines|minimumloon=minimum wage|afspraak=appointment|verjaardag=birthday|feliciteer=congratulate|vaak=often|collega=colleague|mening=opinion|plan=plan|herdenken=commemorate|mei=May|april=April|wanneer=when|koningsdag=King's Day|gebouwd=built|deltawerken=Delta Works|beschermen=protect|hoeveel=how many|provincies=provinces|log=log|websites=websites|overheid=government|datum=date|belastingaangifte=tax return|instantie=agency|beslist=decides|naturalisatie=naturalisation|verblijfsvergunningen=residence permits|gisteren=yesterday|zesde=sixth|staatshoofd=head of state|normaal=normally|zitten=sit / are located|mag=may|rekening=bill|eind=end|ik=I";
+const SP={"tulip": {"p": {"r": "#ff7b7b", "R": "#ffb3b3", "g": "#6cbf73"}, "m": ["..r..r..", ".rr.rrr.", ".rrRrrr.", ".rrRrrr.", "..rrrr..", "...gg...", "g..gg..g", "gg.gg.gg", ".gggggg.", "...gg..."]}, "windmill": {"p": {"s": "#7a4a2a", "S": "#fff6e8", "r": "#e84d3d", "b": "#5d7488", "d": "#3b2a1a", "w": "#fff4d6", "g": "#7bc47f"}, "m": ["s.........s", "Ss.......sS", ".Ss.....sS.", "..Ss...sS..", "....rrr....", "..sSrrrSs..", ".sS.bbb.Ss.", "sS..bwb..Ss", "s..bbbbb..s", "...bbbbb...", "..bbbdbbb..", "..bbbdbbb..", "ggggggggggg"]}, "house": {"p": {"b": "#d9825b", "w": "#fff4d6", "d": "#4a5a8a", "t": "#ffffff"}, "m": ["....t....", "...bbb...", "..bbbbb..", "..bwbwb..", "..bbbbb..", ".tbbbbbt.", ".bwbbbwb.", ".bbbbbbb.", ".bwbbbwb.", ".bbbbbbb.", ".bwbdbwb.", ".bbbdbbb."]}, "clog": {"p": {"o": "#ffb877", "O": "#f08a3c", "d": "#8a4a12"}, "m": ["..........OO", "........OOoO", ".OOOOOOOddoO", "Oooooooooooo", ".OOOOOOOOOO."]}, "bike": {"p": {"k": "#e8743b", "o": "#3b4a6b", "s": "#5a3a1a", "h": "#3b4a6b"}, "m": ["..ss......hh.", "...k......k..", "..kkkkkkkkk..", ".ooo.....ooo.", "o.k.o...o.k.o", "o.k.o...o.k.o", "o...o...o...o", ".ooo.....ooo."]}, "waffle": {"p": {"c": "#e0a458", "d": "#b8763a"}, "m": ["..cccc..", ".cdcdcd.", "cdcdcdcd", "dcdcdcdc", "cdcdcdcd", "dcdcdcdc", ".dcdcdc.", "..cccc.."]}, "flag": {"p": {"p": "#6b5a3a", "r": "#e8554e", "w": "#ffffff", "b": "#3f6fc4"}, "m": ["prrrrrrr", "prrrrrrr", "pwwwwwww", "pwwwwwww", "pbbbbbbb", "pbbbbbbb", "p.......", "p......."]}, "cheese": {"p": {"y": "#ffd86b", "Y": "#f5b93a", "h": "#e8a52a"}, "m": ["......YY", "....YYyy", "..YYyyhy", "YYyyyyyy", "yyhyyyhy", "yyyyyyyy", "YYYYYYYY"]}};
+function spr(n,sc=4,pal){const o=SP[n],p=Object.assign({},o.p,pal||{}),w=o.m[0].length,h=o.m.length;let r="";o.m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!==".")r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${p[c]}"/>`}));return`<svg class="px" width="${w*sc}" height="${h*sc}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+const TUL=[{r:"#ff7b7b",R:"#ffb3b3"},{r:"#ffa24d",R:"#ffd0a0"},{r:"#f28ac0",R:"#ffc2e0"},{r:"#ffd24d",R:"#fff0a8"},{r:"#b38cf0",R:"#dcc8ff"}];
+const PRAISE=["Lekker bezig!","Goed zo!","Top!","Prima!","Heel goed!","Super!"],OOPS=["Bijna!","Jammer!","Volgende keer beter!","Niet erg — leren!"];
+/* ========== STATE ========== */
+const KEY="ib_a2_v1";let LS=null;try{LS=window.localStorage;LS.setItem("__t","1");LS.removeItem("__t")}catch(e){LS=null}
+let saved={};try{saved=JSON.parse((LS&&LS.getItem(KEY))||"{}")}catch(e){saved={}}
+const S=Object.assign({days:{},cats:{},review:{},ptr:{d:0,g:0,k:0},quiz:null},saved);S.ptr=Object.assign({d:0,g:0,k:0},S.ptr);
+const save=()=>{try{LS&&LS.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,"0");const dk=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const TODAY=dk(new Date());const DAYIDX=Math.floor((new Date(TODAY)-new Date("2026-12-19"))/864e5);
+const GLOSS={};GLOSS_RAW.split("|").forEach(p=>{const[a,b]=p.split("=");GLOSS[a]=b});
+VOCAB.forEach(v=>{if(!GLOSS[v[0]])GLOSS[v[0]]=v[2]});DEHET.forEach(v=>{const k=v[0].toLowerCase();if(!GLOSS[k])GLOSS[k]=v[2]});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function rng(seed){return()=>{seed=Math.imul(seed^seed>>>15,1|seed)+0x6D2B79F5|0;let t=seed;t=Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,seed){const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+/* ========== RENDER HELPERS ========== */
+function nl(text,en){const toks=String(text).split(/(\s+)/).map(t=>{if(/^\s+$/.test(t)||t==="___"||/^[^\p{L}]+$/u.test(t))return esc(t);const k=t.toLowerCase().replace(/[^\p{L}\-']/gu,"");return`<span class="w" data-k="${esc(k)}" tabindex="0" role="button">${esc(t)}</span>`}).join("");
+return`<div class="nl"><p>${toks}</p><button type="button" class="sm tr">EN</button><button type="button" class="sm spk" data-t="${esc(text.replace(/___/g,"..."))}" aria-label="Pronounce">🔊</button><div class="gl" aria-live="polite"></div><div class="full hidden">${esc(en)}</div></div>`}
+function speak(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="nl-NL";const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("nl"));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}
+document.addEventListener("click",e=>{const w=e.target.closest(".w");if(w){const box=w.closest(".nl");box.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));w.classList.add("on");const k=w.dataset.k;const g=GLOSS[k]||GLOSS[k.replace(/-/g,"")];box.querySelector(".gl").textContent=w.textContent.replace(/[.,!?;:]/g,"")+" → "+(g||"(not in glossary — tap EN for the full sentence)");return}
+const tr=e.target.closest(".tr");if(tr){tr.parentElement.querySelector(".full").classList.toggle("hidden");return}
+const sp=e.target.closest(".spk");if(sp){speak(sp.dataset.t);return}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("w")){e.preventDefault();e.target.click()}});
+const IDIOMS=[["Oefening baart kunst.","Practice makes perfect."],["Wie niet waagt, die niet wint.","Nothing ventured, nothing gained."],["Langzaam maar zeker.","Slowly but surely."],["Alle begin is moeilijk.","Every beginning is hard."],["Rome is niet in één dag gebouwd.","Rome wasn't built in a day."],["Waar een wil is, is een weg.","Where there's a will, there's a way."],["Al doende leert men.","You learn by doing."],["Beter laat dan nooit.","Better late than never."],["De aanhouder wint.","Persistence pays off."],["Stap voor stap.","Step by step."],["Je bent nooit te oud om te leren.","You're never too old to learn."],["Van je fouten kun je leren.","You can learn from your mistakes."],["Morgen is er weer een dag.","Tomorrow is another day."],["Na regen komt zonneschijn.","After rain comes sunshine."],["Veel kleintjes maken een grote.","Many small things add up to something big."],["Wie A zegt, moet ook B zeggen.","If you start something, finish it."],["Elke dag een beetje.","A little bit every day."],["Zet 'm op!","Go for it!"]];
+function renderHero(){const h=new Date().getHours();const g=h<12?"Goedemorgen":h<18?"Goedemiddag":"Goedenavond";
+document.getElementById("hi").innerHTML=`👋 Welkom, Ron! <span style="font-weight:600;color:var(--mu);font-size:1rem">${g}.</span>`;
+const i=IDIOMS[((DAYIDX%IDIOMS.length)+IDIOMS.length)%IDIOMS.length];document.getElementById("idiom").innerHTML=`<span class="tag">💬 Spreekwoord van de dag</span>`+nl(i[0],i[1])}
+/* ========== VOCAB & GRAMMAR ========== */
+let vi=((DAYIDX%VOCAB.length)+VOCAB.length)%VOCAB.length,gi=((DAYIDX%GRAM.length)+GRAM.length)%GRAM.length;
+function renderVocab(){const v=VOCAB[vi];const art=v[1]!=="—"?`<span class="art">${esc(v[1])}</span> `:"";
+document.getElementById("vocab").innerHTML=`<h2><span>📖 Woord van de dag</span><span class="row"><button type="button" class="sm" id="vp">‹</button><button type="button" class="sm" id="vn">›</button></span></h2>
+<div class="big">${art}<span class="w" data-k="${esc(v[0])}" tabindex="0" role="button">${esc(v[0])}</span> <button type="button" class="sm spk" data-t="${esc(v[0])}">🔊</button></div><div class="mean">${esc(v[2])}</div>
+<div style="margin-top:12px"><span class="tag">Voorbeeld</span></div>${nl(v[3],v[4])}`;
+document.getElementById("vp").onclick=()=>{vi=(vi-1+VOCAB.length)%VOCAB.length;renderVocab()};document.getElementById("vn").onclick=()=>{vi=(vi+1)%VOCAB.length;renderVocab()}}
+function renderGram(){const g=GRAM[gi];document.getElementById("gram").innerHTML=`<h2><span>🧠 ${esc(g.t)}</span><span class="row"><button type="button" class="sm" id="gp">‹</button><button type="button" class="sm" id="gn">›</button></span></h2>
+<span class="tag g">Grammatica</span><div class="rule">${esc(g.r)}</div>${g.x.map(x=>`<div class="ex">${nl(x[0],x[1])}</div>`).join("")}`;
+document.getElementById("gp").onclick=()=>{gi=(gi-1+GRAM.length)%GRAM.length;renderGram()};document.getElementById("gn").onclick=()=>{gi=(gi+1)%GRAM.length;renderGram()}}
+/* ========== QUIZ ========== */
+function item(id){const[t,i]=id.split(":");const n=+i;
+if(t==="d"){const d=DEHET[n];return{id,type:"d",cat:"de/het",q:"___ "+d[0],en:"the "+d[2],opts:["de","het"],a:d[1],exp:d[3],two:1}}
+if(t==="g"){const g=GQ[n];return{id,type:"g",cat:"Grammatica",q:g[0],en:g[1],opts:shuf(g[2],hash(id)),a:g[2][0],exp:g[3]}}
+const k=KNM[n];const ord=shuf([0,1,2,3],hash(id));return{id,type:"k",cat:"KNM · "+KT[k[0]],q:k[1],en:k[2],opts:ord.map(j=>k[3][j]),optsEn:ord.map(j=>k[4][j]),a:k[3][0],exp:k[5]}}
+const POOL={d:DEHET.length,g:GQ.length,k:KNM.length};const ORDER={d:shuf([...Array(POOL.d).keys()],11),g:shuf([...Array(POOL.g).keys()],22),k:shuf([...Array(POOL.k).keys()],33)};
+function pick(t,n,used){const due=Object.keys(S.review).filter(id=>id[0]===t&&!used.has(id));const out=shuf(due,hash(TODAY+Math.random())).slice(0,Math.ceil(n/2));
+let guard=0;while(out.length<n&&guard++<POOL[t]*2){const id=t+":"+ORDER[t][S.ptr[t]%POOL[t]];S.ptr[t]++;if(!out.includes(id)&&!used.has(id))out.push(id)}out.forEach(i=>used.add(i));return out}
+function newQuiz(){const u=new Set();S.quiz={date:TODAY,ids:[...pick("d",2,u),...pick("g",2,u),...pick("k",1,u)],ans:{}};save()}
+function record(it,ok){const d=S.days[TODAY]||(S.days[TODAY]={c:0,t:0});d.t++;if(ok)d.c++;const c=S.cats[it.cat]||(S.cats[it.cat]={c:0,t:0});c.t++;if(ok)c.c++;
+if(!ok)S.review[it.id]=2;else if(S.review[it.id]){S.review[it.id]--;if(S.review[it.id]<=0)delete S.review[it.id]}save()}
+function renderQuiz(){if(!S.quiz||S.quiz.date!==TODAY)newQuiz();const Q=S.quiz;const done=Object.keys(Q.ans).length;
+const right=Object.values(Q.ans).filter(a=>a.ok).length;
+let h=`<h2><span>🎯 Quiz</span><span class="dots">${Q.ids.map(i=>`<span class="dot ${Q.ans[i]?(Q.ans[i].ok?"ok":"no"):""}"></span>`).join("")}</span></h2>`;
+Q.ids.forEach((id,qi)=>{const it=item(id);const a=Q.ans[id];
+h+=`<div class="q"><div class="tag ${it.type}">${esc(it.cat)}${it.type!=="d"?" · DUO-style":""}${S.review[id]&&!a?'<span class="rv">herhaling</span>':""}</div><div class="qtxt">${nl(it.q,it.en)}</div><div class="opts${it.type==="k"?" one":""}">`;
+it.opts.forEach((o,oi)=>{let cls="opt"+(it.type==="d"?" dh":"");if(a){if(o===it.a)cls+=" ok";else if(o===a.pick)cls+=" no"}
+h+=`<button type="button" class="${cls}" data-q="${qi}" data-o="${esc(o)}" ${a?"disabled":""}>${esc(o)}${a&&it.optsEn?`<small>${esc(it.optsEn[oi])}</small>`:""}</button>`});
+h+="</div>";if(a)h+=`<div class="fb ${a.ok?"ok":"no"}" aria-live="polite"><b class="h">${a.ok?"🌷 "+PRAISE[(qi+done)%PRAISE.length]:"💪 "+OOPS[(qi+done)%OOPS.length]}</b> ${a.ok?"":`You chose <b>${esc(a.pick)}</b>; the answer is <b>${esc(it.a)}</b>. `}${esc(it.exp)}${a.ok?"":" <i>(This will come back for review.)</i>"}</div>`;h+="</div>"});
+h+=`<div class="row" style="margin-top:14px">${done===5?'<button type="button" class="btn" id="more">Nog een ronde 🚲</button>':""}</div>`;
+const el=document.getElementById("quiz");el.innerHTML=h;
+el.querySelectorAll(".opt:not([disabled])").forEach(b=>b.addEventListener("click",()=>{const id=Q.ids[+b.dataset.q];if(Q.ans[id])return;const it=item(id);const ok=b.dataset.o===it.a;Q.ans[id]={pick:b.dataset.o,ok};record(it,ok);renderQuiz();renderProgress()}));
+const m=document.getElementById("more");if(m)m.onclick=()=>{newQuiz();renderQuiz();el.scrollIntoView({behavior:"smooth"})}}
+/* ========== PROGRESS ========== */
+function color(acc){return`hsl(${Math.round(acc*125)},70%,${72-acc*12}%)`}
+function streak(){let n=0;const d=new Date(TODAY);if(!S.days[TODAY])d.setDate(d.getDate()-1);while(S.days[dk(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function renderProgress(){const W=16;const end=new Date(TODAY);const start=new Date(end);start.setDate(start.getDate()-((end.getDay()+6)%7)-7*(W-1));
+let cols="";for(let w=0;w<W;w++){cols+='<div class="col">';for(let r=0;r<7;r++){const d=new Date(start);d.setDate(start.getDate()+w*7+r);const k=dk(d);if(d>end){cols+='<div class="cell" style="visibility:hidden"></div>';continue}
+const x=S.days[k];const st=x&&x.t?`background:${color(x.c/x.t)}`:"";cols+=`<div class="cell${k===TODAY?" today":""}" style="${st}" title="${k}${x?`: ${x.c}/${x.t}`:""}"></div>`}cols+="</div>"}
+const tot=Object.values(S.days).reduce((a,x)=>({c:a.c+x.c,t:a.t+x.t}),{c:0,t:0});const tdy=S.days[TODAY]||{c:0,t:0};
+const catNames=["de/het","Grammatica",...KT.map(t=>"KNM · "+t)];
+const cats=catNames.map(n=>{const c=S.cats[n];const st=c&&c.t?`background:${color(c.c/c.t)}`:"background:var(--empty);color:var(--mu)";return`<div class="cat" style="${st}">${esc(n.replace("KNM · ","KNM: "))}<b>${c&&c.t?Math.round(100*c.c/c.t)+"%":"—"}</b></div>`}).join("");
+const sk=streak();document.getElementById("pill").textContent=`🔥 ${sk} ${sk===1?"dag":"dagen"}`;document.getElementById("progress").innerHTML=`<h2><span>🔥 Voortgang</span></h2>
+<div class="stats"><div class="stat"><b>${streak()}</b>🔥 day streak</div><div class="stat"><b>${tdy.t?Math.round(100*tdy.c/tdy.t)+"%":"—"}</b>today</div><div class="stat"><b>${Object.keys(S.review).length}</b>to review</div></div>
+<span class="tag">Daily activity · colour = accuracy</span><div class="hm">${cols}</div>
+<div class="legend">less accurate <span class="cell" style="background:${color(0)}"></span><span class="cell" style="background:${color(.5)}"></span><span class="cell" style="background:${color(.8)}"></span><span class="cell" style="background:${color(1)}"></span> more accurate · grey = no practice</div>
+<div style="margin-top:16px"><span class="tag k">Weak spots · red = focus here</span></div><div class="cats">${cats}</div>
+<div class="sub" style="margin:10px 0 0">All-time: ${tot.c}/${tot.t} correct</div>`}
+/* ========== SYNC ========== */
+function renderSync(){document.getElementById("sync").innerHTML=`<h2><span>🔄 Sync PC ↔ iPhone</span></h2>
+<div class="sub" style="margin-bottom:8px">Progress is stored on each device. To move it: <b>Export</b> on one device, send the code to yourself, then <b>Import</b> on the other.</div>
+<div class="row"><button type="button" class="btn alt" id="ex">Export</button><button type="button" class="btn alt" id="im">Import</button></div>
+<div id="syncbox" class="hidden" style="margin-top:10px"><textarea id="ta" aria-label="Progress code"></textarea><div class="row" style="margin-top:6px"><button type="button" class="btn" id="go"></button><span id="msg" class="sub" aria-live="polite" style="margin:0"></span></div></div>`;
+const box=document.getElementById("syncbox"),ta=document.getElementById("ta"),go=document.getElementById("go"),msg=document.getElementById("msg");
+document.getElementById("ex").onclick=()=>{box.classList.remove("hidden");ta.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));go.textContent="Copy";msg.textContent="";go.onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);msg.textContent="Copied ✔"}catch{ta.select();msg.textContent="Select all & copy manually"}}};
+document.getElementById("im").onclick=()=>{box.classList.remove("hidden");ta.value="";go.textContent="Merge into this device";msg.textContent="";go.onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(ta.value.trim()))));
+for(const[k,v]of Object.entries(o.days||{})){const m=S.days[k];if(!m||v.t>m.t)S.days[k]=v}
+for(const[k,v]of Object.entries(o.cats||{})){const m=S.cats[k];if(!m||v.t>m.t)S.cats[k]=v}
+Object.assign(S.review,o.review||{});for(const t of["d","g","k"])S.ptr[t]=Math.max(S.ptr[t]||0,(o.ptr||{})[t]||0);save();msg.textContent="Imported ✔";renderProgress()}catch{msg.textContent="Invalid code — paste the full export."}}}}
+/* ========== INIT ========== */
+document.getElementById("date").textContent=new Date().toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+renderHero();
+if(!LS)document.getElementById("warn").innerHTML='<div class="warn">⚠️ Preview mode: this viewer blocks saving, so progress resets when closed. Open your GitHub Pages link to save streaks & scores.</div>';
+renderVocab();renderGram();renderQuiz();renderProgress();renderSync();if(window.speechSynthesis)speechSynthesis.getVoices();
+</script></body></html>
